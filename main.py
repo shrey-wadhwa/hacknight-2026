@@ -70,7 +70,13 @@ VALID_TOKENS = ['iWin0_D9tl',
 'Jb_vvqwukc',
 'AH8B9EoxsA',
 'mHXGECX8mK',
-'6qvihc64zS'
+'6qvihc64zS',
+'4kGhTKPxah',
+'5tnv0s1uky',
+'gxMJCYAvML',
+'IUjJlwdSkw',
+'WnTkcGLO66',
+'STRrZYQhEd'
 ]
 
 # ─── Groq async client (one shared instance — AsyncGroq is concurrency-safe) ──
