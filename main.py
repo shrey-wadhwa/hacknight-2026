@@ -20,6 +20,59 @@ GROQ_API_KEY       = os.getenv("GROQ_API_KEY", "your_groq_api_key_here")
 TARGET_MODEL       = "qwen/qwen3-32b"
 MAX_CALLS_PER_USER = int(os.getenv("MAX_CALLS_PER_USER", "60"))  # Configurable
 
+VALID_TOKENS = ['iWin0_D9tl',
+'zkr5bxNbcI',
+'GepIStyn3d',
+'aKQTfB1C3N',
+'r-Ka-mlhVs',
+'KsXUMR4EIl',
+'gIPYFtRr0A',
+'Nt55XABXXN',
+'6-mfsqHbkR',
+'4sP3vDFK6h',
+'TQPavNsh0D',
+'MGF99djD4N',
+'bL4IO2INHd',
+'nyyq1-xVa6',
+'jrN39RsqSs',
+'0lirCaDhb2',
+'PJs5Nmqq9M',
+'JXKQ-62GpB',
+'ZgeJ1-X9ny',
+'UKuJNAuX1y',
+'OU1jSGtzP0',
+'QC88qE0Pah',
+'zmZlCBIA_2',
+'pHALoDxD2c',
+'5hxr5wP8hY',
+'pD8-4GK1cp',
+'ia3tbH6Sfp',
+'y6SvfzutZE',
+'oVmC0zsaCV',
+'BSg0-bKo1E',
+'mSyC0m4RaN',
+'sVyZE2vQfE',
+'5SQMv62J3b',
+'c0QmVTRdbq',
+'9Ky-YypXbH',
+'nrstZ6OBJv',
+'B_jwucTyiU',
+'9ZUHVYTdX3',
+'imqkvQ7jG9',
+'vPoGjp9Psf',
+'GPcMhJwPrL',
+'2REGME_gtg',
+'fvu8INug9V',
+'SY-7cC6L7c',
+'G448j4rcub',
+'Xr-udC_asw',
+'L26qgQoJ7K',
+'Jb_vvqwukc',
+'AH8B9EoxsA',
+'mHXGECX8mK',
+'6qvihc64zS'
+]
+
 # ─── Groq async client (one shared instance — AsyncGroq is concurrency-safe) ──
 
 groq_client = AsyncGroq(api_key=GROQ_API_KEY)
@@ -75,6 +128,15 @@ def _validate_token(x_user_token: Optional[str]) -> str:
             detail=(
                 "Missing header: X-User-Token. "
                 "Pass your name or token to identify yourself."
+            ),
+        )
+    clean_token = x_user_token.strip()
+    if clean_token not in VALID_TOKENS:
+        raise HTTPException(
+            status_code=401,
+            detail=(
+                "Missing header: X-User-Token. "
+                "Please use your valid assigned token only"
             ),
         )
     return x_user_token.strip().lower()
